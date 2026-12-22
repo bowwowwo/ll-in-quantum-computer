@@ -1,15 +1,12 @@
 import random
 # TODO change random to binary
 
-# ~ stole some code from geeksforgeeks
-
 class Node:
     def __init__(self, data):
         self.data = data
         self.next = None
 
-
-# * gets x and creates ll size of x
+# * gets x and creates ll size of x with loop
 def createList(x):
     if x <= 0:
         return None
@@ -20,7 +17,21 @@ def createList(x):
         cur.next = nNode
         cur = nNode
 
+    if random.random() < 0.5:
+        createLoop(head, cur, x)
+
     return head
+
+# * randomly (from createList()) creates a loop in the ll
+def createLoop(head, tail, x):
+    loopFromNode = random.randrange(2, x)
+    loop_start = head
+    for i in range(loopFromNode):
+        loop_start = loop_start.next
+
+    tail.next = loop_start
+
+
 
 # * test function
 def traverse(head):
@@ -30,6 +41,6 @@ def traverse(head):
         current = current.next
     print("None")
 
-#heady = createList(6)
+#heady = createList(7)
 #traverse(heady)
 
